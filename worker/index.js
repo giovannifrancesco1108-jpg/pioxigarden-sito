@@ -3,6 +3,7 @@ import * as checkout from "../functions/api/create-checkout-session.js";
 import * as webhook from "../functions/api/webhook.js";
 import * as payStatus from "../functions/api/pay-status.js";
 import * as prenota from "../functions/api/prenota.js";
+import * as lead from "../functions/api/lead.js";
 import { admin, publicData, blob } from "./admin.js";
 
 const ROUTES = {
@@ -10,6 +11,7 @@ const ROUTES = {
   "/api/webhook": { POST: webhook.onRequestPost },
   "/api/pay-status": { GET: payStatus.onRequestGet },
   "/api/prenota": { POST: prenota.onRequestPost },
+  "/api/lead": { POST: lead.onRequestPost },
   "/api/data": { GET: ({ env }) => publicData(env) },
 };
 

@@ -1,4 +1,5 @@
 // Cloudflare Pages Function: POST /api/webhook
+import { segnaPrenotato } from "../../lib/leads.js";
 // Riceve gli eventi di Stripe e ne verifica la firma (Stripe-Signature) con STRIPE_WEBHOOK_SECRET.
 // È qui, e non nella pagina di successo, che va registrato un pagamento andato a buon fine.
 
@@ -35,7 +36,8 @@ export async function onRequestPost({ request, env }) {
       const session = event.data.object;
       // Il pagamento è confermato solo quando payment_status è "paid".
       if (session.payment_status === "paid") {
-        console.log("Pagamento ricevuto:", session.id, session.amount_total, session.currency, session.customer_details && session.customer_details.email);
+        console.log("Pagamento ricevuto:", session.id, session.amount_total, session.currency);
+        try { await segnaPrenotato(env, session.id); } catch (e) { console.log("lead non aggiornato"); }
         // TODO: segnare la prenotazione come pagata (oggi le prenotazioni si gestiscono a mano).
       }
       break;
