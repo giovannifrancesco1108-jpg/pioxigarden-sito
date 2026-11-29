@@ -20,7 +20,7 @@
     if (!f.elements.consenso.checked) { msg.textContent = f.dataset.errConsenso; msg.className = "ld-msg ko"; return; }
     btn.disabled = true;
     var body = { nome: v("nome"), tel: v("tel"), email: v("email"), arrivo: v("arrivo"), partenza: v("partenza"), ospiti: v("ospiti"), messaggio: v("messaggio"),
-      extra: extra, nicchia: f.dataset.nicchia, lang: document.documentElement.lang, consenso: true, offerte: !!(f.elements.offerte && f.elements.offerte.checked), sito: v("sito"), fonte: (location.search || "").slice(0, 100) };
+      extra: extra, nicchia: f.dataset.nicchia, lang: document.documentElement.lang, consenso: true, offerte: !!(f.elements.offerte && f.elements.offerte.checked), sito: v("sito"), fonte: window.PXsrc ? window.PXsrc() : (location.search || "").slice(0, 100) };
     fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
       .then(function () {

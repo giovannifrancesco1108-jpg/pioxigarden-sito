@@ -5,7 +5,7 @@
 
 import { stripeKey, createCheckout } from "../../lib/store.js";
 
-const LANGS = ["it", "en", "fr", "de", "es"];
+const LANGS = ["it", "en", "fr", "de", "es", "pt", "pl", "nl", "zh", "ja", "ko", "ru", "uk"];
 const NAME = {
   it: "Soggiorno a Pio XI Garden & Lake View Apartment",
   en: "Stay at Pio XI Garden & Lake View Apartment",
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
     origin_context: "web",
     // pagamento singolo per l'importo concordato
     mode: "payment",
-    locale: lang,
+    locale: lang === "uk" ? "auto" : lang, // Stripe non ha la pagina in ucraino: usa la lingua del telefono
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(amount),

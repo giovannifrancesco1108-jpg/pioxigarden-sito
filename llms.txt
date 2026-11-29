@@ -12,6 +12,8 @@
 - Valutazione 9,0 su 10 su Booking.com.
 - Roma a circa 25 km (treno FL4 dalla stazione di Castel Gandolfo a Roma Termini), aeroporto di Ciampino a 9 km.
 - Codice CIN: IT058022B4YTMCQX8U.
+- Sito in 13 lingue: italiano /it/, inglese /en/, francese /fr/, tedesco /de/, spagnolo /es/, portoghese /pt/, polacco /pl/, olandese /nl/, cinese /zh/, giapponese /ja/, coreano /ko/, russo /ru/, ucraino /uk/.
+- Sul sito c'è un assistente (AI) che risponde alle domande sulla casa e raccoglie le richieste.
 
 ## Host
 - Giovanni Francesco D'Agostino, proprietario della struttura e host; di lavoro è host e property manager di appartamenti per soggiorni brevi.

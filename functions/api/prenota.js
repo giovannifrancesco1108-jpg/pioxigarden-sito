@@ -4,7 +4,7 @@
 import { getPrezzi, getImp, nightPrice, stripeKey, createCheckout } from "../../lib/store.js";
 import { pulisci, aggiungi } from "../../lib/leads.js";
 
-const LANGS = ["it", "en", "fr", "de", "es"];
+const LANGS = ["it", "en", "fr", "de", "es", "pt", "pl", "nl", "zh", "ja", "ko", "ru", "uk"];
 const TXT = {
   it: { n: (k) => `${k} ${k === 1 ? "notte" : "notti"}`, stay: "Soggiorno", cln: "Pulizie", g: "ospiti" },
   en: { n: (k) => `${k} ${k === 1 ? "night" : "nights"}`, stay: "Stay", cln: "Cleaning", g: "guests" },
@@ -54,7 +54,7 @@ export async function onRequestPost({ request, env }) {
     integration_identifier: "hosted_web_pioxiqzr",
     origin_context: "web",
     mode: "payment",
-    locale: lang,
+    locale: lang === "uk" ? "auto" : lang, // Stripe non ha la pagina in ucraino: usa la lingua del telefono
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(stayCents),
