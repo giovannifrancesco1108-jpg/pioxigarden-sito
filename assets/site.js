@@ -262,12 +262,15 @@ form.addEventListener("submit",function(e){e.preventDefault();var f=data();msg.c
   if(nights()<(CFG.min||1)){bad((U.errMin||"Min: ")+CFG.min+" "+U.nN+".",$("#lc"));return}
   sbc.disabled=true;sbcL.textContent=U.paying;bk.classList.add("go");
   track("begin_checkout",{value:+bkt.dataset.tot||0,currency:"EUR"});
-  fetch("/api/prenota",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)})
+  fetch("/api/prenota",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({nicchia:PX.nicchia||"sito",fonte:location.search.slice(0,100)},f))})
    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url){var e=new Error(j.error||r.status);e.detail=j.detail;throw e}return j})})
    .then(function(j){location.href=j.url})
    .catch(function(er){bad(U.payErr+(document.documentElement.classList.contains("px-admin")&&er&&er.detail?" [Stripe: "+er.detail+"]":""));try{console.warn("Stripe:",er&&er.detail)}catch(x){}sbc.disabled=false;bk.classList.remove("go");sbcL.textContent=sbcT;sum()});
   return}
- links(f);var t=phone?$("#cw"):null;if(t){track("generate_lead",{method:"whatsapp"});if(window.PXgo)window.PXgo(t.href);else location.href=t.href}else bad(U.err)});
+ links(f);var t=phone?$("#cw"):null;if(t){track("generate_lead",{method:"whatsapp"});
+  /* la richiesta resta anche nel pannello (Richieste), così si può ricontattare chi non scrive su WhatsApp */
+  try{fetch("/api/lead",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:f.name,tel:f.phone,arrivo:f.arrival,partenza:f.departure,ospiti:f.guests,lang:PX.lang,nicchia:PX.nicchia||"sito",consenso:true,fonte:(document.referrer||"").slice(0,60)+" "+location.search.slice(0,60)})})}catch(x){}
+  if(window.PXgo)window.PXgo(t.href);else location.href=t.href}else bad(U.err)});
 /* ritorno da Stripe: il server verifica il pagamento e restituisce solo date, ospiti e importo */
 var Q=new URLSearchParams(location.search);
 if(Q.get("prenotato")==="ok"&&done){done.classList.add("on");var sid=Q.get("session_id")||"";

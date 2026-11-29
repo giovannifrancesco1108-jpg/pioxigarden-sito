@@ -2,6 +2,7 @@
 // GET /api/pay-status?session_id=cs_…: al ritorno da Stripe conferma se il pagamento è andato a buon fine.
 //   Risponde solo con date, numero di ospiti e importo: niente nome, telefono o dati della carta.
 import { getPrezzi, getImp, stripeKey } from "../../lib/store.js";
+import { segnaPrenotato } from "../../lib/leads.js";
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -21,6 +22,7 @@ export async function onRequestGet({ request, env }) {
       return json({ paid: false }, 502);
     }
     const m = s.metadata || {};
+    if (s.payment_status === "paid") { try { await segnaPrenotato(env, sid); } catch { /* il pagamento resta valido anche se il segno non riesce */ } }
     return json({
       paid: s.payment_status === "paid",
       complete: s.status === "complete",

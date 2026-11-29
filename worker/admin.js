@@ -1,5 +1,6 @@
 // API del pannello riservato (/admin) e dati pubblici del sito.
 import { alloggiati } from "./alloggiati.js";
+import { leggi as leggiLead, modifica as modLead, togli as togliLead, temperatura } from "../lib/leads.js";
 import { COLS, getCol, putJSON, getJSON, getPrezzi, cleanPrezzi, getImp, cleanImp, hashPw, eq, newToken, cookie, isAdmin, stripeKey, validStripeKey } from "../lib/store.js";
 
 const J = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
@@ -120,6 +121,20 @@ export async function admin(req, env, path) {
     return J({ id, url: "/_blob/" + id });
   }
   if (path.startsWith("aw/")) return alloggiati(req, env, path.slice(3), m);
+  // Richieste (lead): elenco con temperatura, cambio di stato e note, esportazione CSV
+  if (path === "lead" && m === "GET") {
+    const L = await leggiLead(env), ora = Date.now();
+    return J({ lead: L.map((l) => ({ ...l, temp: temperatura(l, ora) })) });
+  }
+  if (path === "lead.csv" && m === "GET") {
+    const L = await leggiLead(env), q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const head = ["data", "temperatura", "stato", "pagina", "nome", "telefono", "email", "arrivo", "partenza", "ospiti", "interessi", "messaggio", "nota"];
+    const rows = L.map((l) => [new Date(l.ts).toISOString().slice(0, 16).replace("T", " "), temperatura(l), l.stato, l.nicchia, l.nome, l.tel, l.email, l.arrivo, l.partenza, l.ospiti || "", (l.extra || []).join(" "), l.messaggio, l.nota].map(q).join(";"));
+    return new Response("\ufeff" + [head.join(";"), ...rows].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="richieste-pioxi.csv"', "Cache-Control": "no-store" } });
+  }
+  const lm = path.match(/^lead\/([a-f0-9-]{6,40})$/);
+  if (lm && m === "PUT") { const x = await modLead(env, lm[1], await req.json().catch(() => ({}))); return x ? J({ ok: true, lead: { ...x, temp: temperatura(x) } }) : J({ error: "not_found" }, 404); }
+  if (lm && m === "DELETE") return (await togliLead(env, lm[1])) ? J({ ok: true }) : J({ error: "not_found" }, 404);
   const dm = path.match(/^doc\/([a-z]+)\/([A-Za-z0-9_-]{1,60})$/);
   if (dm && COLS.includes(dm[1]) && (m === "PUT" || m === "DELETE")) {
     const col = await getCol(env, dm[1]);

@@ -2,6 +2,7 @@
 // Calcola il totale sul server (notti × prezzo + pulizie) e crea la sessione Stripe Checkout.
 // Risponde { url } e il sito manda l'ospite alla pagina di pagamento di Stripe.
 import { getPrezzi, getImp, nightPrice, stripeKey, createCheckout } from "../../lib/store.js";
+import { pulisci, aggiungi } from "../../lib/leads.js";
 
 const LANGS = ["it", "en", "fr", "de", "es"];
 const TXT = {
@@ -82,5 +83,10 @@ export async function onRequestPost({ request, env }) {
 
   const r = await createCheckout(SK, params);
   if (!r.ok) return json({ error: "stripe", detail: (r.j.error && r.j.error.message) || String(r.status) }, 502);
+  // richiesta calda: ha iniziato il pagamento. Se non lo finisce, resta nelle Richieste del pannello per richiamarlo.
+  try {
+    await aggiungi(env, pulisci({ nome: name, tel: phone, arrivo: b.arrival, partenza: b.departure, ospiti: guests, lang, nicchia: b.nicchia, fonte: b.fonte },
+      { tipo: "checkout", session: r.j.id, totale: (stayCents + Math.round((P.pulizie || 0) * 100)) / 100 }));
+  } catch (e) { console.log("lead non salvato"); }
   return json({ url: r.j.url });
 }

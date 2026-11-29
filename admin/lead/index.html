@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17464d">
+<title>Richieste · Pio XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root{--bg:#17464d;--bg2:#2c2a45;--panel:rgba(255,255,255,.06);--line:rgba(244,236,218,.16);--fg:#f4ecda;--mute:rgba(244,236,218,.7);--gold:#f0c178;--good:#9fd3a4;--bad:#f2a49a;--fd:"Cormorant Garamond",Georgia,serif;--fb:"Nunito Sans",system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#1f3a48}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,#17464d 0%,#203a4a 45%,#2c2a45 100%);color:var(--fg);font:16px/1.55 var(--fb)}
+body{padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto;display:grid;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 4px}
+h1{font:600 clamp(30px,8vw,40px)/1.05 var(--fd);margin:0}
+h1 small{display:block;font:600 14px var(--fb);color:var(--gold);letter-spacing:.02em;margin-top:4px}
+h2{font:600 26px/1.15 var(--fd);margin:0 0 4px;text-wrap:balance}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card>p{margin:0;color:var(--mute)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--mute)}
+input[type=text],input[type=password],input[type=number],input[type=url],input[type=date]{font:inherit;font-size:16px;color:var(--fg);background:rgba(10,20,25,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eur{position:relative}.eur input{padding-right:34px}.eur::after{content:"€";position:absolute;right:14px;bottom:12px;color:var(--mute);font-weight:400}
+.btn{font:700 16px var(--fb);border:0;border-radius:999px;padding:13px 22px;background:var(--gold);color:#1d2b2c;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.btn.g{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.s{padding:9px 16px;min-height:40px;font-size:15px}
+.btn:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{margin:0;font-weight:600;min-height:1.4em}.msg.ok{color:var(--good)}.msg.ko{color:var(--bad)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.per{display:grid;grid-template-columns:1fr 1fr 110px 44px;gap:8px;align-items:end;padding:12px;border:1px dashed var(--line);border-radius:14px}
+.per .nm{grid-column:1/-1}
+.per button{height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--bad);font-size:20px;cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:16px;color:var(--fg);font-weight:600}
+.sw input{appearance:none;width:52px;height:30px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--fg);transition:transform .2s}
+.sw input:checked{background:var(--gold)}.sw input:checked::after{transform:translateX(22px);background:#1d2b2c}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--bad)}.pill.on i{background:var(--good)}
+.lake{display:block;width:100%;height:14px;margin:2px 0 -4px;fill:none;stroke:var(--gold);stroke-width:1.3;opacity:.5}
+.ex{font-size:15px;color:var(--fg);background:rgba(240,193,120,.08);border-radius:12px;padding:10px 14px;margin:0;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}.per{grid-template-columns:1fr 1fr}.per .eur{grid-column:1}.per button{grid-column:2}}
+</style>
+<style>
+.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.tot b{display:block;font:600 34px/1 var(--fd)}.tot span{font-size:13px;color:var(--mute)}.tot .ex{grid-column:1/-1;text-align:left}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;font:600 15px var(--fb);color:var(--fg);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#1d2b2c;border-color:var(--gold)}
+.ld{border-left:4px solid var(--line)}.ld.caldo{border-left-color:#f08a5d}.ld.tiepido{border-left-color:var(--gold)}.ld.freddo{border-left-color:#8fb8d8}.ld.prenotato{border-left-color:var(--good)}
+.ld h2{margin:0}.ld p{margin:0}.sp{justify-content:space-between}
+.tm{font-weight:700}.dd{color:var(--fg)}.dd.ok{color:var(--good)}.ms{font-style:italic;color:var(--mute)}
+select,input[type=text]{font:inherit;font-size:16px;color:var(--fg);background:rgba(10,20,25,.35);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+.btn.g.del{color:var(--bad)}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.bar i{display:block;height:10px;width:var(--w);background:var(--gold);border-radius:99px;opacity:.8}.bar b{font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/-1;color:var(--mute);margin-top:-6px}
+@media (max-width:420px){.tot b{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Richieste<small>Pio XI · chi ha chiesto o iniziato a prenotare</small></h1><a class="btn g s" href="/admin/">Pannello</a></header>
+<svg class="lake" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0"/></svg>
+
+<section class="card" id="auth" hidden>
+ <h2>Accedi</h2>
+ <p>Scrivi la password del pannello.</p>
+ <form id="authF" style="display:grid;gap:12px">
+  <input type="text" name="username" autocomplete="username" value="Pio XI" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+  <label>Password<input type="password" id="pw" autocomplete="current-password"></label>
+  <div class="row"><button class="btn" id="authB">Entra</button></div>
+  <p class="msg ko" id="authM"></p>
+ </form>
+</section>
+
+<div id="app" hidden style="display:grid;gap:18px">
+<section class="card">
+ <div class="tot" id="tot"></div>
+ <p class="hint">🔥 <b>caldo</b>: ha iniziato a pagare o arriva entro 45 giorni, richiamalo entro un'ora. 🌤 <b>tiepido</b>: date lontane, entro un giorno. ❄️ <b>freddo</b>: solo informazioni, non rincorrerlo. Le richieste si cancellano da sole dopo 12 mesi.</p>
+</section>
+
+<div class="chips" id="chips" role="tablist"></div>
+<p class="msg" id="msg"></p>
+<div id="list" style="display:grid;gap:14px"></div>
+
+<section class="card">
+ <h2>Da dove arrivano</h2>
+ <div id="fonti"></div>
+ <h2>Cosa chiedono in più</h2>
+ <p class="hint">Servizi che oggi non ci sono: quante persone li hanno spuntati. Se un servizio cresce, vale la pena attivarlo.</p>
+ <div id="extra"></div>
+ <div class="row"><button class="btn g s" id="csv">Scarica tutto (CSV)</button></div>
+</section>
+</div>
+</main>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)};
+function api(m,p,b){return fetch("/api/admin/"+p,{method:m,credentials:"same-origin",headers:{"Content-Type":"application/json","X-PX":"1"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||r.status);e.code=j.error;throw e}return j})})}
+var T={caldo:"🔥 Caldo",tiepido:"🌤 Tiepido",freddo:"❄️ Freddo",prenotato:"✅ Prenotato"};
+var NIC={sito:"Sito (home)",lavoratori:"Lavoratori",cane:"Con il cane",ciampino:"Ciampino",roma:"Fuori Roma",matrimoni:"Matrimoni",papa:"Papa / Angelus"};
+var EX={transfer:"Transfer",spesa:"Spesa pronta",piu_posti:"Più posti letto",lungo:"Oltre 30 notti",fattura:"Fattura",colazione:"Colazione"};
+var ST={nuovo:"Nuovo",contattato:"Contattato",preventivo:"Preventivo mandato",prenotato:"Prenotato",perso:"Perso"};
+var L=[],F="da_fare";
+var FILTRI=[["da_fare","Da fare"],["caldo","🔥 Caldi"],["tiepido","🌤 Tiepidi"],["freddo","❄️ Freddi"],["prenotato","✅ Prenotati"],["tutti","Tutti"]];
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dt(s){if(!s)return"";var p=s.split("-");return p[2]+"/"+p[1]}
+function fa(ts){var m=Math.round((Date.now()-ts)/6e4);if(m<60)return m<=1?"adesso":m+" min fa";var h=Math.round(m/60);if(h<24)return h+" ore fa";var d=Math.round(h/24);return d===1?"ieri":d+" giorni fa"}
+function tel(t){var d=String(t||"").replace(/[^\d+]/g,"");if(d.indexOf("+")===0)return d.slice(1);if(d.indexOf("00")===0)return d.slice(2);d=d.replace(/\D/g,"");if(/^3\d{8,9}$/.test(d))return"39"+d;return d}
+function testo(l){var n=(l.nome||"").split(" ")[0],a=dt(l.arrivo),p=dt(l.partenza),it=l.lang==="it"||!l.lang;
+ if(l.tipo==="checkout")return it?"Ciao "+n+", sono Giovanni di Pio XI Garden a Castel Gandolfo. Ho visto che stavi prenotando"+(a?" dal "+a+" al "+p:"")+": il pagamento non è andato a buon fine? Se ti serve una mano o preferisci il bonifico, scrivimi pure qui.":"Hi "+n+", this is Giovanni from Pio XI Garden in Castel Gandolfo. I saw you were booking"+(a?" from "+a+" to "+p:"")+": did something go wrong with the payment? If you need help or prefer a bank transfer, just write me here.";
+ return it?"Ciao "+n+", sono Giovanni di Pio XI Garden a Castel Gandolfo. Ho ricevuto la tua richiesta"+(a?" per il "+a+" – "+p:"")+(l.ospiti?", "+l.ospiti+" persone":"")+". ":"Hi "+n+", this is Giovanni from Pio XI Garden in Castel Gandolfo. I got your request"+(a?" for "+a+" – "+p:"")+(l.ospiti?", "+l.ospiti+" guests":"")+". "}
+function vedi(l){if(F==="tutti")return true;if(F==="da_fare")return l.stato==="nuovo"&&l.temp!=="freddo"||l.stato==="nuovo"&&!l.visto;if(F==="prenotato")return l.temp==="prenotato";return l.temp===F&&l.stato!=="perso"}
+function conta(){var c={caldo:0,tiepido:0,freddo:0,prenotato:0},nuovi=0;L.forEach(function(l){c[l.temp]=(c[l.temp]||0)+1;if(l.stato==="nuovo"&&l.temp==="caldo")nuovi++});
+ $("tot").innerHTML='<div><b>'+c.caldo+'</b><span>🔥 caldi</span></div><div><b>'+c.tiepido+'</b><span>🌤 tiepidi</span></div><div><b>'+c.freddo+'</b><span>❄️ freddi</span></div><div><b>'+c.prenotato+'</b><span>✅ prenotati</span></div>'+(nuovi?'<p class="ex">'+nuovi+(nuovi===1?" richiesta calda da richiamare":" richieste calde da richiamare")+'</p>':"");
+ $("chips").innerHTML=FILTRI.map(function(f){return'<button type="button" class="chip'+(F===f[0]?" on":"")+'" data-f="'+f[0]+'" role="tab" aria-selected="'+(F===f[0])+'">'+f[1]+'</button>'}).join("");
+ var fo={},ex={};L.forEach(function(l){var k=NIC[l.nicchia]||l.nicchia;fo[k]=fo[k]||{n:0,p:0};fo[k].n++;if(l.temp==="prenotato")fo[k].p++;(l.extra||[]).forEach(function(x){ex[x]=(ex[x]||0)+1})});
+ $("fonti").innerHTML=barre(Object.keys(fo).map(function(k){return[k,fo[k].n,fo[k].p+" prenotati"]}));
+ $("extra").innerHTML=barre(Object.keys(ex).map(function(k){return[EX[k]||k,ex[k],""]}))||'<p class="hint">Ancora nessuno.</p>'}
+function barre(a){if(!a.length)return'<p class="hint">Ancora nessuna richiesta.</p>';a.sort(function(x,y){return y[1]-x[1]});var mx=a[0][1];return a.map(function(r){return'<div class="bar"><span>'+esc(r[0])+'</span><i style="--w:'+Math.max(4,Math.round(r[1]/mx*100))+'%"></i><b>'+r[1]+'</b>'+(r[2]?'<small>'+esc(r[2])+'</small>':"")+'</div>'}).join("")}
+function card(l){var t=tel(l.tel),wa=t?"https://wa.me/"+t+"?text="+encodeURIComponent(testo(l)):"";
+ return'<article class="card ld '+l.temp+'" data-id="'+l.id+'">'+
+ '<div class="row sp"><span class="tm">'+T[l.temp]+'</span><span class="hint">'+fa(l.ts)+' · '+esc(NIC[l.nicchia]||l.nicchia)+(l.tipo==="checkout"?" · pagamento iniziato":"")+'</span></div>'+
+ '<h2>'+esc(l.nome)+'</h2>'+
+ '<p class="dd">'+(l.arrivo?"📅 "+dt(l.arrivo)+" → "+dt(l.partenza):"📅 senza date")+(l.ospiti?" · 👤 "+l.ospiti:"")+(l.totale?" · "+l.totale+" €":"")+(l.lang&&l.lang!=="it"?" · "+l.lang.toUpperCase():"")+'</p>'+
+ (l.tel?'<p class="dd">📞 '+esc(l.tel)+'</p>':"")+(l.email?'<p class="dd">✉️ '+esc(l.email)+'</p>':"")+
+ (l.messaggio?'<p class="ms">“'+esc(l.messaggio)+'”</p>':"")+
+ ((l.extra||[]).length?'<p class="dd">Vorrebbe anche: '+l.extra.map(function(x){return esc(EX[x]||x)}).join(", ")+'</p>':"")+
+ (l.offerte?'<p class="dd ok">Ha accettato di ricevere offerte</p>':"")+
+ (l.fonte&&l.fonte.trim()?'<p class="hint">Arrivato da: '+esc(l.fonte)+'</p>':"")+
+ '<div class="row">'+(wa?'<a class="btn s" target="_blank" rel="noopener" data-wa href="'+wa+'">Scrivi su WhatsApp</a>':"")+(t?'<a class="btn g s" href="tel:+'+t+'">Chiama</a>':"")+(l.email?'<a class="btn g s" href="mailto:'+esc(l.email)+'">Email</a>':"")+'</div>'+
+ '<div class="grid2"><label>Stato<select data-k="stato">'+Object.keys(ST).map(function(k){return'<option value="'+k+'"'+(l.stato===k?" selected":"")+'>'+ST[k]+'</option>'}).join("")+'</select></label>'+
+ '<label>Nota<input type="text" data-k="nota" maxlength="500" value="'+esc(l.nota)+'" placeholder="es. richiamare lunedì"></label></div>'+
+ '<div class="row sp"><span class="msg" data-m></span><button type="button" class="btn g s del" data-del>Elimina</button></div></article>'}
+function render(){conta();var v=L.filter(vedi);$("list").innerHTML=v.length?v.map(card).join(""):'<section class="card"><p>'+(F==="da_fare"?"Niente da fare: nessuna richiesta nuova.":"Nessuna richiesta qui.")+'</p></section>'}
+function carica(){return api("GET","lead").then(function(j){L=j.lead||[];render()}).catch(function(e){$("msg").className="msg ko";$("msg").textContent=e.code==="login"?"Accesso scaduto: ricarica la pagina.":"Non riesco a caricare le richieste. Riprova."})}
+function salva(id,b,el){var c=el.closest("article"),m=c.querySelector("[data-m]");m.className="msg";m.textContent="Salvo…";
+ return api("PUT","lead/"+id,b).then(function(j){var i=L.findIndex(function(x){return x.id===id});if(i>=0)L[i]=j.lead;m.className="msg ok";m.textContent="Salvato";conta();if(b.stato)c.className="card ld "+j.lead.temp}).catch(function(){m.className="msg ko";m.textContent="Non salvato: riprova."})}
+document.addEventListener("click",function(e){var f=e.target.closest("[data-f]");if(f){F=f.dataset.f;render();return}
+ var c=e.target.closest("article[data-id]");if(!c)return;var id=c.dataset.id;
+ if(e.target.closest("[data-wa]")){var l=L.find(function(x){return x.id===id});if(l&&l.stato==="nuovo"){c.querySelector("[data-k=stato]").value="contattato";salva(id,{stato:"contattato",visto:true},c)}return}
+ var d=e.target.closest("[data-del]");if(d){if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tocca ancora per eliminare";setTimeout(function(){d.dataset.sure="";d.textContent="Elimina"},4000);return}
+  api("DELETE","lead/"+id).then(function(){L=L.filter(function(x){return x.id!==id});render()}).catch(function(){d.textContent="Non eliminato"})}});
+document.addEventListener("change",function(e){var k=e.target.dataset&&e.target.dataset.k;if(!k)return;var c=e.target.closest("article[data-id]");var b={visto:true};b[k]=e.target.value;salva(c.dataset.id,b,e.target)});
+$("csv").onclick=function(){var b=this;b.disabled=true;fetch("/api/admin/lead.csv",{credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(x){var u=URL.createObjectURL(x),a=document.createElement("a");a.href=u;a.download="richieste-pioxi.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},6e4)}).catch(function(){$("msg").className="msg ko";$("msg").textContent="Scaricamento non riuscito."}).then(function(){b.disabled=false})};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!$("app").hidden)carica()});
+$("authF").addEventListener("submit",function(e){e.preventDefault();$("authB").disabled=true;
+ fetch("/api/admin/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-PX":"1"},body:JSON.stringify({password:$("pw").value})}).then(function(r){if(r.ok)return location.reload();return r.json().catch(function(){return{}}).then(function(j){$("authM").textContent=j.error==="wait"?"Troppi tentativi: riprova tra 15 minuti.":"Password sbagliata."})}).catch(function(){$("authM").textContent="Server non raggiungibile."}).then(function(){$("authB").disabled=false})});
+fetch("/api/admin/me",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(me){if(me.setup){location.replace("/admin/");return}if(!me.admin){$("auth").hidden=false;$("pw").focus();return}$("app").hidden=false;carica()}).catch(function(){$("auth").hidden=false;$("authM").textContent="Server non raggiungibile."});
+})();
+</script>
+</body>
+</html>
