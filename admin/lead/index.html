@@ -105,11 +105,12 @@ select,input[type=text]{font:inherit;font-size:16px;color:var(--fg);background:r
 var $=function(i){return document.getElementById(i)};
 function api(m,p,b){return fetch("/api/admin/"+p,{method:m,credentials:"same-origin",headers:{"Content-Type":"application/json","X-PX":"1"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||r.status);e.code=j.error;throw e}return j})})}
 var T={caldo:"🔥 Caldo",tiepido:"🌤 Tiepido",freddo:"❄️ Freddo",prenotato:"✅ Prenotato"};
-var NIC={sito:"Sito (home)",lavoratori:"Lavoratori",cane:"Con il cane",ciampino:"Ciampino",roma:"Fuori Roma",matrimoni:"Matrimoni",papa:"Papa / Angelus"};
+var NIC={sito:"Sito (home)",lavoratori:"Lavoratori",cane:"Con il cane",ciampino:"Ciampino",roma:"Fuori Roma",matrimoni:"Matrimoni",papa:"Papa / Angelus",assistente:"Assistente del sito"};
 var EX={transfer:"Transfer",spesa:"Spesa pronta",piu_posti:"Più posti letto",lungo:"Oltre 30 notti",fattura:"Fattura",colazione:"Colazione"};
 var ST={nuovo:"Nuovo",contattato:"Contattato",preventivo:"Preventivo mandato",prenotato:"Prenotato",perso:"Perso"};
 var L=[],F="da_fare";
 var FILTRI=[["da_fare","Da fare"],["caldo","🔥 Caldi"],["tiepido","🌤 Tiepidi"],["freddo","❄️ Freddi"],["prenotato","✅ Prenotati"],["tutti","Tutti"]];
+function fonte(f){var t=[];if(/gclid|gbraid|wbraid/.test(f))t.push("Google Ads");var m=f.match(/utm_source=([^&\s]+)/);if(m)t.push(decodeURIComponent(m[1]));var c=f.match(/utm_campaign=([^&\s]+)/);if(c)t.push("campagna "+decodeURIComponent(c[1]));if(/fbclid/.test(f))t.push("Facebook/Instagram");var r=f.match(/https?:\/\/([^\/\s]+)/);if(r)t.push(r[1].replace(/^www\./,""));return t.length?t.join(" · "):f}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function dt(s){if(!s)return"";var p=s.split("-");return p[2]+"/"+p[1]}
 function fa(ts){var m=Math.round((Date.now()-ts)/6e4);if(m<60)return m<=1?"adesso":m+" min fa";var h=Math.round(m/60);if(h<24)return h+" ore fa";var d=Math.round(h/24);return d===1?"ieri":d+" giorni fa"}
@@ -134,7 +135,7 @@ function card(l){var t=tel(l.tel),wa=t?"https://wa.me/"+t+"?text="+encodeURIComp
  (l.messaggio?'<p class="ms">“'+esc(l.messaggio)+'”</p>':"")+
  ((l.extra||[]).length?'<p class="dd">Vorrebbe anche: '+l.extra.map(function(x){return esc(EX[x]||x)}).join(", ")+'</p>':"")+
  (l.offerte?'<p class="dd ok">Ha accettato di ricevere offerte</p>':"")+
- (l.fonte&&l.fonte.trim()?'<p class="hint">Arrivato da: '+esc(l.fonte)+'</p>':"")+
+ (l.fonte&&l.fonte.trim()?'<p class="hint">Arrivato da: '+esc(fonte(l.fonte))+'</p>':"")+
  '<div class="row">'+(wa?'<a class="btn s" target="_blank" rel="noopener" data-wa href="'+wa+'">Scrivi su WhatsApp</a>':"")+(t?'<a class="btn g s" href="tel:+'+t+'">Chiama</a>':"")+(l.email?'<a class="btn g s" href="mailto:'+esc(l.email)+'">Email</a>':"")+'</div>'+
  '<div class="grid2"><label>Stato<select data-k="stato">'+Object.keys(ST).map(function(k){return'<option value="'+k+'"'+(l.stato===k?" selected":"")+'>'+ST[k]+'</option>'}).join("")+'</select></label>'+
  '<label>Nota<input type="text" data-k="nota" maxlength="500" value="'+esc(l.nota)+'" placeholder="es. richiamare lunedì"></label></div>'+
