@@ -1016,8 +1016,12 @@ html:not(.ck-on) .ckx{display:none}
 .legal h3{font-size:17px;margin:12px 0 0}
 .legal p,.legal li{line-height:1.65;margin:0}
 .legal ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
-.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal a:not(.btn){color:inherit;text-decoration:underline;text-underline-offset:3px}
 .legal .toc{border:1px solid var(--line2,rgba(255,255,255,.18));border-radius:18px;padding:16px 18px}
 .legal .toc ol{margin:0;padding-left:1.4em;columns:2 220px;column-gap:28px}
 .legal .toc li{margin:0 0 6px;break-inside:avoid}
 dialog .in .btn{margin-top:4px}
+.legal.land>p:has(.btn){display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.legal details{border-bottom:1px solid var(--line2,rgba(255,255,255,.16));padding:12px 0}
+.legal details summary{cursor:pointer;font-weight:700}
+.legal details p{margin-top:8px}
