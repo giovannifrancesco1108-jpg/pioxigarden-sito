@@ -1009,3 +1009,15 @@ html.bks-on,html.bks-on body{overflow:hidden}
 html:not(.ck-on) .ckx{display:none}
 .ck-on .ckx{display:inline;padding-block:0}
 .ck{background:rgba(9,40,48,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:70;box-shadow:0 18px 50px -12px rgba(0,0,0,.55)}
+.legal{max-width:72ch;margin:0 auto;padding-block:clamp(96px,14vw,140px) 72px;display:grid;gap:14px}
+.legal h1{font-family:var(--fd,serif);font-size:clamp(36px,7vw,54px);line-height:1.05;margin:0;text-wrap:balance}
+.legal .lead{font-size:18px;opacity:.85;margin:0 0 8px}
+.legal h2{font-family:var(--fd,serif);font-size:clamp(24px,4.4vw,30px);line-height:1.15;margin:26px 0 0;scroll-margin-top:120px}
+.legal h3{font-size:17px;margin:12px 0 0}
+.legal p,.legal li{line-height:1.65;margin:0}
+.legal ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal .toc{border:1px solid var(--line2,rgba(255,255,255,.18));border-radius:18px;padding:16px 18px}
+.legal .toc ol{margin:0;padding-left:1.4em;columns:2 220px;column-gap:28px}
+.legal .toc li{margin:0 0 6px;break-inside:avoid}
+dialog .in .btn{margin-top:4px}
